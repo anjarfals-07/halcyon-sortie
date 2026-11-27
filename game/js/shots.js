@@ -80,6 +80,9 @@ var Shots = (function () {
     } else if (n === 3) {
       // Low over the sea, ring ahead, island coastline in the distance.
       // Three rings down: score 330, 1:36 in, fuel 68%, damage 12%.
+      // A gentle bank (~14 deg) toward the ring, so the frame reads as
+      // a turn over the sea instead of a level cruise; the horizon
+      // tilts a touch and the coast + snow mountains stay readable.
       mission.next = 3;
       mission.passed = 3;
       mission.score = 330;
@@ -90,7 +93,7 @@ var Shots = (function () {
       plane.pos = Vec.v(4300, 45, 600);
       plane.heading = Math.PI * 1.5; // west, toward the island
       plane.pitch = 0.01;
-      plane.roll = 0.06;
+      plane.roll = 0.25;
       plane.speed = 60;
       plane.throttle = 0.7;
       plane.fuel = 0.68;
